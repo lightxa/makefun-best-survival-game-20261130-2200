@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embervale — Ashen Hollow Survival</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #141210; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #hud { position: fixed; inset: 0; pointer-events: none; font-family: Georgia, 'Times New Roman', serif; color: #f2e8d0; }
+  .panel { position: absolute; background: rgba(20, 16, 12, 0.78); border: 1px solid rgba(255, 210, 122, 0.35);
+    border-radius: 8px; padding: 8px 12px; backdrop-filter: blur(2px); }
+  #vitals { top: 12px; left: 12px; width: 320px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .bar-label { font-size: 12px; letter-spacing: 2px; width: 58px; color: #ffd27a; }
+  .bar { flex: 1; height: 14px; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.25); border-radius: 7px; overflow: hidden; }
+  .fill { height: 100%; transition: width 0.25s; }
+  .fill.hp { background: linear-gradient(90deg, #c0392b, #e74c3c); }
+  .fill.hunger { background: linear-gradient(90deg, #d35400, #f39c12); }
+  .bar-num { font-size: 13px; width: 28px; text-align: right; }
+  .clock-line { font-size: 14px; margin-top: 6px; color: #ffe9b0; }
+  .zone-line { font-size: 12px; color: #cbb98f; font-style: italic; }
+  #craft-panel { top: 12px; right: 12px; width: 330px; pointer-events: auto; }
+  #craft-panel.closed { display: none; }
+  .panel-title { font-size: 13px; letter-spacing: 2px; color: #ffd27a; border-bottom: 1px solid rgba(255,210,122,0.3); padding-bottom: 5px; margin-bottom: 6px; }
+  .recipe { font-size: 12px; padding: 5px 2px; border-bottom: 1px solid rgba(255,255,255,0.08); line-height: 1.35; }
+  .recipe-key { color: #ffd27a; font-weight: bold; }
+  .recipe-name { font-weight: bold; }
+  .recipe-cost { color: #e8b06a; margin-left: 6px; }
+  .recipe-text { display: block; color: #d8cbb0; font-size: 11px; }
+  .recipe.poor .recipe-text { color: #b08a7a; }
+  .hint { font-size: 11px; color: #cbb98f; margin-top: 6px; }
+  .dim { color: #a89878; }
+  #inventory { bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 760px; }
+  .chip { --chip: #888; font-size: 13px; background: rgba(20,16,12,0.78); border: 1px solid rgba(255,210,122,0.35);
+    border-radius: 6px; padding: 5px 9px; white-space: nowrap; }
+  .chip i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--chip); margin-right: 6px; }
+  .chip b { color: #ffd27a; }
+  .chip.score { color: #d8cbb0; }
+  #message-line { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-size: 13px;
+    color: #ffe9b0; text-shadow: 0 1px 4px #000; background: rgba(20,16,12,0.6); padding: 5px 14px; border-radius: 6px; max-width: 560px; text-align: center; }
+  #message-line.flash { animation: msgflash 0.4s; }
+  @keyframes msgflash { from { background: rgba(255,210,122,0.5); } to { background: rgba(20,16,12,0.6); } }
+  .overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10, 8, 6, 0.55); pointer-events: auto; }
+  .overlay.hidden { display: none; }
+  .card { max-width: 560px; text-align: center; background: rgba(24, 19, 14, 0.92); border: 1px solid rgba(255,210,122,0.45);
+    border-radius: 12px; padding: 28px 34px; }
+  .card h1 { margin: 0; font-size: 44px; letter-spacing: 10px; color: #ffb347; }
+  .card h2 { margin: 4px 0 14px; font-size: 18px; font-weight: normal; letter-spacing: 3px; color: #ffe9b0; }
+  .card p { font-size: 15px; line-height: 1.55; color: #e8dcc2; }
+  .card .controls { font-size: 13px; color: #cbb98f; line-height: 1.7; }
+  .card button { margin-top: 14px; font-family: Georgia, serif; font-size: 16px; padding: 10px 22px; cursor: pointer;
+    background: #b06a1e; color: #fff3d6; border: 1px solid #ffd27a; border-radius: 8px; }
+  .card button:hover { background: #c97f28; }
+  body.night #vitals, body.night #craft-panel { border-color: rgba(140, 170, 255, 0.4); }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Embervale: a survival game. Gather wood and fiber by day, craft a torch and campfire, and survive the cinder wolves at night."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="hud"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
